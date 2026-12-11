@@ -1,0 +1,26 @@
+# Node dependencies
+node_modules
+node_modules/
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Vercel deployment folder
+.vercel
+.vercel/
+
+# Build & test artifacts
+public/
+test-results/
+playwright-report/
+scratch/
+data/live_noest_*.json
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db

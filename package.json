@@ -1,0 +1,39 @@
+{
+  "name": "arena-sport-dz-3-coloris",
+  "version": "1.0.0",
+  "description": "Arena Sport DZ — Landing page 3 coloris (Noir, Gris, Transparent) avec checkout style Shopify, NOEST Express & Meta Pixel/CAPI",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "preview": "node scripts/preview-local.js",
+    "test": "node --test test/*.test.js",
+    "db:migrate": "node scripts/migrate.js",
+    "test:browser": "playwright test",
+    "build": "node scripts/build.js"
+  },
+  "keywords": [
+    "arena-sport",
+    "3-coloris",
+    "ecommerce",
+    "cod",
+    "algeria",
+    "noest",
+    "meta-capi"
+  ],
+  "author": "ARENA SPORT DZ",
+  "license": "ISC",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.1",
+    "@vercel/functions": "^3.11.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.17",
+    "@playwright/test": "^1.65.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
