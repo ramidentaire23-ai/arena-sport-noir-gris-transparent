@@ -22,7 +22,7 @@ test('root landing page displays the 3 new models (Noir, Gris, Transparent) and 
   await expect(page.getByRole('radio')).toHaveCount(3);
   await expect(page.getByRole('radio', { name: 'شفاف' })).toBeChecked();
   await expect(page.locator('#wilayaSelect')).toHaveValue('');
-  await expect(page.locator('#gallerySlideImg')).toHaveAttribute('src', '/assets/images/transparent-1.jpg');
+  await expect(page.locator('#gallerySlideImg')).toHaveAttribute('src', '/assets/images/coloris/transparent-studio.jpg');
 
   await fillDeskOrder(page);
   let api;
@@ -54,7 +54,7 @@ test('deep-links the gray frame, switches thumbnails & colors, updates quantity 
   await expect(page.locator('#orderSubmitBtn')).toBeEnabled();
   await expect(page.getByRole('radio')).toHaveCount(3);
   await expect(page.getByRole('radio', { name: 'رمادي' })).toBeChecked();
-  await expect(page.locator('#gallerySlideImg')).toHaveAttribute('src', '/assets/images/coloris/gris-branches.jpg');
+  await expect(page.locator('#gallerySlideImg')).toHaveAttribute('src', '/assets/images/coloris/gris-studio.jpg');
 
   // Click second gallery thumbnail to view strap mode
   await page.locator('.gallery-thumb').nth(1).click();
@@ -62,7 +62,7 @@ test('deep-links the gray frame, switches thumbnails & colors, updates quantity 
 
   // Switch to Transparent then Noir
   await page.locator('.color-option').filter({ hasText: 'شفاف' }).click();
-  await expect(page.locator('#summaryPhoto')).toHaveAttribute('src', '/assets/images/transparent-1.jpg');
+  await expect(page.locator('#summaryPhoto')).toHaveAttribute('src', '/assets/images/coloris/transparent-studio.jpg');
 
   await page.locator('.color-option').filter({ hasText: 'أسود' }).click();
   await page.locator('#quantityPlus').click();

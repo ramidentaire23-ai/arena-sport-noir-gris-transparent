@@ -21,10 +21,9 @@ const COLORIS_VARIANTS = {
     name_fr: 'Noir — modèle 2-en-1',
     color_ar: 'أسود',
     color_fr: 'Noir',
-    finish_ar: 'أسود مطفي رياضي',
     ageGroup: '12_plus',
-    equipmentAr: 'أذرع قابلة للفك + رباط مطاطي',
-    photoLabelsAr: ['مع الأذرع والرباط', 'وضعية الرباط المطاطي'],
+    equipmentAr: 'أذرع + رباط مطاطي',
+    photoFit: ['contain', 'contain'],
     photos: [
       'assets/images/coloris/noir-branches.jpg',
       'assets/images/coloris/noir-sangle.jpg'
@@ -36,12 +35,11 @@ const COLORIS_VARIANTS = {
     name_fr: 'Gris — modèle 2-en-1',
     color_ar: 'رمادي',
     color_fr: 'Gris',
-    finish_ar: 'رمادي دخاني شفاف',
     ageGroup: '12_plus',
-    equipmentAr: 'أذرع قابلة للفك + رباط مطاطي',
-    photoLabelsAr: ['وضعية الأذرع اليومية', 'وضعية الرباط المطاطي'],
+    equipmentAr: 'أذرع + رباط مطاطي',
+    photoFit: ['contain', 'cover'],
     photos: [
-      'assets/images/coloris/gris-branches.jpg',
+      'assets/images/coloris/gris-studio.jpg',
       'assets/images/coloris/gris-sangle.jpg'
     ]
   },
@@ -51,14 +49,13 @@ const COLORIS_VARIANTS = {
     name_fr: 'Transparent — 12 ans et plus, branches et élastique',
     color_ar: 'شفاف',
     color_fr: 'Transparent',
-    finish_ar: 'شفاف كريستال',
     ageGroup: '12_plus',
     ageLabelAr: '12 سنة فما فوق',
-    equipmentAr: 'أذرع قابلة للفك + رباط مطاطي',
+    equipmentAr: 'أذرع + رباط مطاطي',
     catalogId: 'ffbmkg09sl',
-    photoLabelsAr: ['وضعية الرباط المطاطي', 'الأذرع القابلة للفك + الرباط'],
+    photoFit: ['contain', 'cover'],
     photos: [
-      'assets/images/transparent-1.jpg',
+      'assets/images/coloris/transparent-studio.jpg',
       'assets/images/transparent-2.jpg'
     ]
   }

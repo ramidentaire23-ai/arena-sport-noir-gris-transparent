@@ -23,7 +23,7 @@
   const retry = document.createElement('button');
   retry.type = 'button';
   retry.className = 'retry-btn';
-  retry.textContent = 'إعادة تحميل خيارات التوصيل';
+  retry.textContent = 'إعادة تحميل التوصيل';
   retry.hidden = true;
 
   const variant = () => products.find(p => p.id === variantId);
@@ -37,8 +37,7 @@
 
   function setFieldError(wrapperId, hasError) {
     const el = $(wrapperId);
-    if (!el) return;
-    el.classList.toggle('has-error', Boolean(hasError));
+    if (el) el.classList.toggle('has-error', Boolean(hasError));
   }
 
   function clearAllFieldErrors() {
@@ -80,20 +79,26 @@
       radio.name = 'product-color';
       radio.value = p.id;
 
-      const face = document.createElement('span');
-      face.className = 'color-face';
+      const card = document.createElement('span');
+      card.className = 'color-card';
 
-      const swatch = document.createElement('span');
-      swatch.className = 'color-swatch';
-      swatch.dataset.color = p.id;
-      swatch.setAttribute('aria-hidden', 'true');
+      const frame = document.createElement('span');
+      frame.className = 'color-thumb-frame';
 
-      const text = document.createElement('span');
-      text.className = 'color-label-text';
-      text.textContent = p.color_ar;
+      const thumb = document.createElement('img');
+      thumb.src = '/' + p.photos[0];
+      thumb.alt = '';
+      thumb.width = 160;
+      thumb.height = 130;
+      thumb.loading = 'eager';
 
-      face.append(swatch, text);
-      label.append(radio, face);
+      const name = document.createElement('span');
+      name.className = 'color-name';
+      name.textContent = p.color_ar;
+
+      frame.append(thumb);
+      card.append(frame, name);
+      label.append(radio, card);
       container.append(label);
       radio.addEventListener('change', () => selectVariant(p.id));
     }
@@ -104,12 +109,13 @@
     if (!p) return;
     slide = (slide + p.photos.length) % p.photos.length;
     const photoSrc = '/' + p.photos[slide];
-    const modeLabel = (p.photoLabelsAr && p.photoLabelsAr[slide]) || (slide === 0 ? 'الوضعية 1' : 'الوضعية 2');
+    const isCover = Array.isArray(p.photoFit) && p.photoFit[slide] === 'cover';
 
-    $('gallerySlideImg').src = photoSrc;
-    $('gallerySlideImg').alt = 'إطار Arena Sport ' + p.color_ar + ' — ' + modeLabel;
+    const mainImg = $('gallerySlideImg');
+    mainImg.src = photoSrc;
+    mainImg.alt = 'نظارات Arena Sport — ' + p.color_ar;
+    mainImg.classList.toggle('is-cover', isCover);
     $('slideCounter').textContent = (slide + 1) + ' / ' + p.photos.length;
-    if ($('galleryModeLabel')) $('galleryModeLabel').textContent = modeLabel;
 
     if ($('galleryThumbs')) {
       $('galleryThumbs').replaceChildren(
@@ -117,7 +123,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'gallery-thumb' + (slide === i ? ' active' : '');
-          btn.setAttribute('aria-label', (p.photoLabelsAr && p.photoLabelsAr[i]) || ('الصورة ' + (i + 1)));
+          btn.setAttribute('aria-label', p.color_ar + ' — ' + (i + 1));
           btn.setAttribute('aria-current', String(slide === i));
 
           const img = document.createElement('img');
@@ -125,42 +131,12 @@
           img.alt = '';
           img.loading = 'lazy';
 
-          const cap = document.createElement('span');
-          cap.className = 'gallery-thumb-caption';
-
-          const step = document.createElement('span');
-          step.className = 'gallery-thumb-step';
-          step.dir = 'ltr';
-          step.textContent = '0' + (i + 1) + ' / 0' + p.photos.length;
-
-          const lbl = document.createElement('span');
-          lbl.className = 'gallery-thumb-label';
-          lbl.textContent = (p.photoLabelsAr && p.photoLabelsAr[i]) || ('الصورة ' + (i + 1));
-
-          cap.append(step, lbl);
-          btn.append(img, cap);
+          btn.append(img);
           btn.addEventListener('click', () => {
             slide = i;
             updateGallery();
           });
           return btn;
-        })
-      );
-    }
-
-    if ($('galleryDotsContainer')) {
-      $('galleryDotsContainer').replaceChildren(
-        ...p.photos.map((_, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'gallery-dot' + (slide === i ? ' active' : '');
-          b.setAttribute('aria-label', 'الصورة ' + (i + 1));
-          b.setAttribute('aria-current', String(slide === i));
-          b.addEventListener('click', () => {
-            slide = i;
-            updateGallery();
-          });
-          return b;
         })
       );
     }
@@ -186,15 +162,6 @@
     if (p) window.ArenaTracking?.event('ViewContent', productEventData(p, 1));
   }
 
-  function syncLineupCards() {
-    document.querySelectorAll('[data-pick-variant]').forEach(card => {
-      const active = card.dataset.pickVariant === variantId;
-      card.classList.toggle('is-selected', active);
-      const action = card.querySelector('.lineup-action');
-      if (action) action.textContent = active ? 'اللون المختار ✓' : 'اختيار اللون';
-    });
-  }
-
   function selectVariant(id) {
     if (!products.some(p => p.id === id)) return;
     variantId = id;
@@ -203,12 +170,10 @@
     const p = variant();
     $('recapVariantName').textContent = p.color_ar;
     $('selectedModelDetails').textContent = p.color_ar;
-    if ($('selectedFinishLabel')) $('selectedFinishLabel').textContent = p.finish_ar || p.equipmentAr || '';
     document.querySelectorAll('input[name="product-color"]').forEach(radio => {
       radio.checked = radio.value === id;
     });
     $('summaryPhoto').src = '/' + p.photos[0];
-    syncLineupCards();
     updateGallery();
     viewProduct();
   }
@@ -220,7 +185,7 @@
 
     $('recapProductPrice').textContent = formatDzd(subtotal);
     if ($('recapLinePrice')) $('recapLinePrice').textContent = formatDzd(subtotal);
-    $('recapShippingFee').textContent = Number.isFinite(fee) ? formatDzd(fee) : 'اختار الولاية وطريقة التوصيل';
+    $('recapShippingFee').textContent = Number.isFinite(fee) ? formatDzd(fee) : 'حسب الولاية';
 
     const total = Number.isFinite(fee) ? formatDzd(subtotal + fee) : formatDzd(subtotal) + ' + التوصيل';
     $('recapTotalAmount').textContent = total;
@@ -256,15 +221,16 @@
     $('communeContainer').style.display = deliveryType === 'home' ? 'grid' : 'none';
     $('addressContainer').style.display = deliveryType === 'home' ? 'grid' : 'none';
     $('stopdeskStationContainer').style.display = deliveryType === 'desk' ? 'grid' : 'none';
-    $('stopdeskNotice').classList.toggle('visible', deliveryType === 'desk');
+
+    const desk = w?.desks.find(d => d.code === $('stationSelect').value);
+    $('stopdeskNotice').classList.toggle('visible', deliveryType === 'desk' && Boolean(desk));
+    $('stopdeskSelectedAddress').textContent = desk ? desk.address : '';
 
     $('communeSelect').required = deliveryType === 'home';
     $('clientAddressInput').required = deliveryType === 'home';
     $('stationSelect').required = deliveryType === 'desk';
 
-    $('recapShippingLabel').textContent = deliveryType === 'desk' ? 'التوصيل لمكتب NOEST' : 'تكلفة التوصيل';
-    const desk = w?.desks.find(d => d.code === $('stationSelect').value);
-    $('stopdeskSelectedAddress').textContent = desk ? desk.name + ' — ' + desk.address : 'اختار مكتب الاستلام الأقرب إليك';
+    $('recapShippingLabel').textContent = deliveryType === 'desk' ? 'توصيل مكتب NOEST' : 'التوصيل';
     renderTotals();
   }
 
@@ -309,7 +275,7 @@
 
       if (catalog.orderingEnabled === false) {
         ready = false;
-        message('نسخة معاينة — تسجيل الطلبات غير متاح هنا. استعمل المتجر الرسمي لإرسال طلبك.', 'info');
+        message('نسخة معاينة — الطلبات متاحة على المتجر الرسمي فقط.', 'info');
         return;
       }
 
@@ -334,7 +300,7 @@
       renderDelivery();
     } catch {
       ready = false;
-      message('تعذر تحميل خيارات التوصيل. معلوماتك تبقى محفوظة في الخانات، حاول مرة أخرى.');
+      message('تعذر تحميل خيارات التوصيل. حاول مرة أخرى.');
       retry.hidden = false;
     }
   }
@@ -360,7 +326,7 @@
     const clientName = $('clientNameInput').value.trim();
     if (clientName.length < 3) {
       setFieldError('fieldName', true);
-      message('أدخل الاسم واللقب (3 أحرف على الأقل).');
+      message('أدخل الاسم واللقب.');
       $('clientNameInput').focus();
       return;
     }
@@ -368,21 +334,21 @@
     const phone = normalizePhone($('clientPhoneInput').value);
     if (!phone) {
       setFieldError('fieldPhone', true);
-      message('أدخل رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07.');
+      message('أدخل رقم هاتف صحيح يبدأ بـ 05 أو 06 أو 07.');
       $('clientPhoneInput').focus();
       return;
     }
 
     if (!wilayaId) {
       setFieldError('fieldWilaya', true);
-      message('اختار الولاية لحساب سعر التوصيل.');
+      message('اختار الولاية.');
       $('wilayaSelect').focus();
       return;
     }
 
     if (!deliveryType) {
       setFieldError('fieldDelivery', true);
-      message('اختار طريقة التوصيل: المنزل أو المكتب.');
+      message('اختار طريقة التوصيل.');
       return;
     }
 
@@ -395,17 +361,15 @@
       }
       if ($('clientAddressInput').value.trim().length < 5) {
         setFieldError('addressContainer', true);
-        message('أدخل عنوان التوصيل بالتفصيل (5 أحرف على الأقل).');
+        message('أدخل عنوان التوصيل.');
         $('clientAddressInput').focus();
         return;
       }
-    } else if (deliveryType === 'desk') {
-      if (!$('stationSelect').value) {
-        setFieldError('stopdeskStationContainer', true);
-        message('اختار مكتب الاستلام NOEST.');
-        $('stationSelect').focus();
-        return;
-      }
+    } else if (deliveryType === 'desk' && !$('stationSelect').value) {
+      setFieldError('stopdeskStationContainer', true);
+      message('اختار مكتب الاستلام.');
+      $('stationSelect').focus();
+      return;
     }
 
     const input = {
@@ -422,9 +386,8 @@
 
     submitting = true;
     $('orderSubmitBtn').disabled = true;
-    $('orderSubmitBtn').dataset.state = 'loading';
-    const originalBtnLabel = $('orderSubmitBtn').textContent;
-    $('orderSubmitBtn').textContent = 'جارٍ تسجيل الطلب…';
+    const originalLabel = $('orderSubmitBtn').textContent;
+    $('orderSubmitBtn').textContent = 'جارٍ التأكيد…';
 
     try {
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(input)));
@@ -446,7 +409,7 @@
           draft = null;
           sessionStorage.removeItem('arena_order_attempt');
         } else {
-          message('طلبك السابق ما زال قيد التحقق. انتظر التأكيد قبل إنشاء طلب آخر.', 'info');
+          message('طلبك السابق قيد التحقق. انتظر قبل إرسال طلب جديد.', 'info');
           return;
         }
       }
@@ -479,22 +442,21 @@
         return;
       }
       if (result.status === 'pending' || result.status === 'creating') {
-        message('استقبلنا طلبك وهو قيد التحقق. اضغط مجدداً بنفس المعلومات للتحقق من حالته. المرجع: ' + result.reference, 'info');
+        message('طلبك قيد التحقق. اضغط مجدداً للتحقق من حالته. المرجع: ' + result.reference, 'info');
         return;
       }
       if (res.status === 422) {
         sessionStorage.removeItem('arena_order_attempt');
-        message('لم يتم تسجيل الطلب. راجع معلوماتك وخيارات التوصيل ثم حاول مجدداً.');
+        message('لم يتم تسجيل الطلب. راجع معلوماتك ثم حاول مجدداً.');
         return;
       }
-      message('تعذر التحقق من حالة الطلب. حاول مجدداً بنفس المعلومات.');
+      message('تعذر التحقق من الطلب. حاول مجدداً.');
     } catch {
-      message('تعذر التحقق من حالة الطلب بسبب الاتصال. حاول مجدداً بنفس المعلومات.');
+      message('تعذر الاتصال. حاول مجدداً.');
     } finally {
       submitting = false;
       $('orderSubmitBtn').disabled = false;
-      delete $('orderSubmitBtn').dataset.state;
-      $('orderSubmitBtn').textContent = originalBtnLabel;
+      $('orderSubmitBtn').textContent = originalLabel;
     }
   }
 
@@ -530,13 +492,6 @@
         renderTotals();
       });
     }
-
-    document.querySelectorAll('[data-pick-variant]').forEach(card => {
-      card.addEventListener('click', () => {
-        selectVariant(card.dataset.pickVariant);
-        document.querySelector('.product-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
 
     const sticky = $('stickyOrderBtn')?.closest('aside');
     if (sticky) {

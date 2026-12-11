@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arena Sport DZ | نظارات رياضية 2 في 1 — أسود، رمادي، شفاف</title>
-  <meta name="description" content="إطار نظارات رياضي 2 في 1 من Arena Sport DZ بثلاثة ألوان: أسود، رمادي وشفاف. أذرع قابلة للفك + رباط مطاطي، قابلة لتركيب العدسات الطبية. 2,900 دج والدفع عند الاستلام عبر NOEST.">
+  <title>ARENA SPORT DZ | نظارات رياضية 2 في 1</title>
+  <meta name="description" content="نظارات رياضية 2 في 1 بثلاثة ألوان: أسود، رمادي، شفاف. أذرع + رباط مطاطي، قابلة للعدسات الطبية. 2,900 دج والدفع عند الاستلام.">
   <meta property="og:type" content="product">
-  <meta property="og:title" content="Arena Sport DZ | نظارات رياضية 2 في 1 — 2,900 دج">
-  <meta property="og:description" content="ثلاثة ألوان متوفرة (أسود، رمادي، شفاف) مع أذرع ورباط مطاطي. الدفع عند الاستلام والتوصيل لكل الولايات.">
+  <meta property="og:title" content="ARENA SPORT DZ | نظارات رياضية 2 في 1 — 2,900 دج">
+  <meta property="og:description" content="أسود · رمادي · شفاف — أذرع + رباط مطاطي. الدفع عند الاستلام.">
   <meta property="og:url" content="https://arena-sport-noir-gris-transparent.vercel.app/">
   <meta property="og:image" content="https://arena-sport-noir-gris-transparent.vercel.app/assets/images/coloris/noir-branches.jpg">
   <link rel="icon" href="/assets/images/logo-arena-sport.jpg">
@@ -18,76 +18,50 @@
 </head>
 <body class="coloris" data-collection="coloris">
 
-  <!-- 1. Utility Bar -->
-  <aside class="utility-bar" aria-label="معلومات التوصيل والدفع">
-    <div class="wrap utility-inner">
-      <span class="utility-dot" aria-hidden="true"></span>
+  <aside class="topbar" aria-label="معلومات الدفع والتوصيل">
+    <div class="wrap topbar-inner">
       <span>الدفع عند الاستلام</span>
-      <span class="utility-sep" aria-hidden="true">·</span>
-      <span>توصيل NOEST للمنزل أو المكتب</span>
-      <span class="utility-sep utility-hide-sm" aria-hidden="true">·</span>
-      <span class="utility-hide-sm">تأكيد هاتفي قبل الإرسال</span>
+      <span class="topbar-sep" aria-hidden="true">·</span>
+      <span>توصيل <bdi class="num">58</bdi> ولاية</span>
     </div>
   </aside>
 
-  <!-- 2. Storefront Header -->
-  <header class="site-top">
+  <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="/" aria-label="Arena Sport DZ">
-        <img src="/assets/images/logo-arena-sport.jpg" width="40" height="40" alt="شعار Arena Sport DZ">
-        <span class="brand-text">
-          <span class="brand-name" dir="ltr">ARENA SPORT DZ</span>
-          <span class="brand-tag">إطارات رياضية 2 في 1</span>
-        </span>
+        <img src="/assets/images/logo-arena-sport.jpg" width="34" height="34" alt="Arena Sport DZ">
+        <span class="brand-mark" dir="ltr">ARENA SPORT</span>
       </a>
-      <div class="header-cta-group">
-        <span class="header-price"><bdi class="num">2,900</bdi> دج</span>
-        <a class="header-link" href="#orderSection">اطلب الآن</a>
-      </div>
+      <a class="header-jump" href="#orderSection">اطلب الآن</a>
     </div>
   </header>
 
   <main>
-    <!-- 3. Product Buy Section (Above the Fold) -->
-    <section class="product-section" aria-labelledby="productTitle">
+    <!-- 1. Oakley / On Running Product Section (Photo FIRST on Mobile) -->
+    <section class="pdp-section" aria-labelledby="productTitle">
       <div class="wrap product">
 
-        <div class="product-heading">
-          <div class="eyebrow">
-            <span class="eyebrow-bar" aria-hidden="true"></span>
-            <span>الإصدار الجديد · 3 ألوان</span>
-          </div>
-          <h1 id="productTitle">نظارات رياضية <span class="num">2</span> في <span class="num">1</span></h1>
-          <p class="product-subtitle">إطار رياضي خفيف ومقاوم للصدمات بأذرع يومية قابلة للفك مع رباط مطاطي قابل للتعديل، ومهيّأ لتركيب عدساتك الطبية عند أي نظاراتي.</p>
-          <div class="price-block">
-            <div class="product-price">
-              <strong id="colorisPrice" class="num">2,900 دج</strong>
-              <span class="price-unit-note">للإطار مع الأذرع والرباط</span>
-            </div>
-            <span class="cod-tag">الدفع عند الاستلام</span>
-          </div>
-        </div>
-
         <div class="product-media" aria-label="صور النظارات">
+          <div id="galleryThumbs" class="gallery-thumbs" aria-label="مصغرات الصور"></div>
           <div id="galleryStage" class="gallery-stage">
-            <span id="galleryModeLabel" class="gallery-mode-pill">مع الأذرع والرباط</span>
-            <img id="gallerySlideImg" src="/assets/images/coloris/noir-branches.jpg" width="1080" height="810" fetchpriority="high" alt="نظارات Arena Sport باللون الأسود مع الأذرع والرباط المطاطي">
-            <div class="gallery-arrows">
+            <img id="gallerySlideImg" src="/assets/images/coloris/noir-branches.jpg" width="1080" height="810" fetchpriority="high" alt="نظارات Arena Sport — أسود">
+            <span id="slideCounter" class="gallery-counter-sr" aria-live="polite">1 / 2</span>
+            <div class="gallery-nav">
               <button id="btnPrevSlide" type="button" aria-label="الصورة السابقة">‹</button>
-              <span id="slideCounter" dir="ltr" aria-live="polite">1 / 2</span>
               <button id="btnNextSlide" type="button" aria-label="الصورة التالية">›</button>
             </div>
           </div>
-          <div id="galleryThumbs" class="gallery-thumbs" aria-label="وضعيات الإطار"></div>
           <div id="galleryDotsContainer" class="gallery-dots" aria-hidden="true"></div>
         </div>
 
-        <div class="product-actions">
+        <div class="product-buy">
+          <div class="title-price-row">
+            <h1 id="productTitle">نظارات رياضية <span class="num">2</span> في <span class="num">1</span></h1>
+            <strong id="colorisPrice" class="price-main num">2,900 دج</strong>
+          </div>
+
           <fieldset class="color-picker">
-            <legend>
-              <span>اللون المختار: <strong id="selectedModelDetails" aria-live="polite">أسود</strong></span>
-              <span id="selectedFinishLabel" class="selected-finish">أسود مطفي رياضي</span>
-            </legend>
+            <legend>اللون: <strong id="selectedModelDetails" aria-live="polite">أسود</strong></legend>
             <div id="variantGroups" class="color-options"></div>
           </fieldset>
 
@@ -97,198 +71,104 @@
               <output id="quantityValue" aria-live="polite">1</output>
               <button type="button" id="quantityPlus" aria-label="زيادة الكمية">+</button>
             </div>
-            <a class="primary-action" href="#orderSection">اطلب الآن</a>
+            <a class="primary-action" id="buyNowBtn" href="#orderSection">اطلب الآن</a>
           </div>
 
-          <div class="spec-ledger" aria-label="مواصفات الإطار">
-            <div class="spec-row">
-              <span class="spec-key">محتوى العلبة</span>
-              <span class="spec-val">الإطار الرياضي + أذرع قابلة للفك + رباط مطاطي قابل للتضييق</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">العدسات الطبية</span>
-              <span class="spec-val">قابلة لتركيب عدسات طبية حسب نظرك عند أي أخصائي نظارات</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">التوصيل</span>
-              <span class="spec-val">عبر NOEST Express للمنزل أو لمكتب الاستلام حسب ولايتك</span>
-            </div>
-          </div>
+          <ul class="micro-specs" aria-label="المميزات">
+            <li>أذرع + رباط مطاطي</li>
+            <li>تقبل العدسات الطبية</li>
+            <li>الدفع عند الاستلام</li>
+          </ul>
         </div>
 
       </div>
     </section>
 
-    <!-- 4. Editorial 3-Coloris Lineup & 2-in-1 System -->
-    <section class="editorial-band" aria-labelledby="lineupTitle">
-      <div class="wrap">
-        <div class="band-header">
-          <div>
-            <h2 id="lineupTitle">الثلاثة موديلات المتوفرة — نفس السعر ونفس التجهيز</h2>
-          </div>
-          <p>كل لون يجيك مجهّز بنظام التبديل 2 في 1: ركّب الأذرع للتنقل اليومي أو بدّل للرباط المطاطي في ثوانٍ لثبات محكم وقت اللعب.</p>
-        </div>
-
-        <div class="lineup-grid" id="colorisLineup">
-          <button type="button" class="lineup-item is-selected" data-pick-variant="black">
-            <div class="lineup-frame">
-              <img src="/assets/images/coloris/noir-branches.jpg" width="1080" height="810" loading="lazy" alt="موديل أسود مع الأذرع والرباط">
-            </div>
-            <div class="lineup-meta">
-              <span class="lineup-title">01 · أسود (Noir)</span>
-              <span class="lineup-action">اختيار اللون</span>
-            </div>
-          </button>
-
-          <button type="button" class="lineup-item" data-pick-variant="gray">
-            <div class="lineup-frame">
-              <img src="/assets/images/coloris/gris-branches.jpg" width="1126" height="832" loading="lazy" alt="موديل رمادي مع الأذرع">
-            </div>
-            <div class="lineup-meta">
-              <span class="lineup-title">02 · رمادي (Gris)</span>
-              <span class="lineup-action">اختيار اللون</span>
-            </div>
-          </button>
-
-          <button type="button" class="lineup-item" data-pick-variant="transparent">
-            <div class="lineup-frame">
-              <img src="/assets/images/transparent-1.jpg" width="1024" height="768" loading="lazy" alt="موديل شفاف مع الرباط المطاطي">
-            </div>
-            <div class="lineup-meta">
-              <span class="lineup-title">03 · شفاف (Transparent)</span>
-              <span class="lineup-action">اختيار اللون</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Authentic Shopify One-Page COD Checkout -->
+    <!-- 2. Pure Monochrome Shopify Checkout -->
     <section class="checkout-section" id="orderSection" aria-labelledby="checkoutTitle">
       <div class="checkout-wrap">
-        <div class="checkout-header">
-          <h2 id="checkoutTitle">إتمام الطلب</h2>
-          <div class="checkout-secure-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span>الدفع نقداً عند الاستلام · بدون بطاقة بنكية</span>
-          </div>
-        </div>
+        <h2 id="checkoutTitle" class="checkout-title">إتمام الطلب</h2>
 
         <form id="orderForm" novalidate>
           <input type="hidden" id="selectedVariantInput" name="selected_variant" value="black">
 
-          <!-- Right Column (RTL): Shopify Form Steps -->
           <div class="checkout-fields">
-            <fieldset class="checkout-block">
-              <legend>1. معلومات المستلم</legend>
-              <div class="field-grid">
-                <div class="field" id="fieldName">
-                  <label for="clientNameInput">الاسم واللقب</label>
-                  <div class="input-box">
-                    <input id="clientNameInput" name="client_name" autocomplete="name" placeholder="مثال: أمين بن علي" maxlength="255" required>
-                  </div>
-                  <span class="field-error" id="errorName">أدخل الاسم واللقب (3 أحرف على الأقل).</span>
-                </div>
-
-                <div class="field" id="fieldPhone">
-                  <label for="clientPhoneInput">رقم الهاتف</label>
-                  <div class="input-box">
-                    <input type="tel" dir="ltr" id="clientPhoneInput" name="client_phone" autocomplete="tel" inputmode="tel" placeholder="05 / 06 / 07 XX XX XX XX" required>
-                  </div>
-                  <span class="field-error" id="errorPhone">أدخل رقم هاتف جزائري صحيح يبدأ بـ 05 أو 06 أو 07.</span>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="checkout-block">
-              <legend>2. عنوان وطريقة التوصيل</legend>
-
-              <div class="field" id="fieldWilaya">
-                <label for="wilayaSelect">الولاية</label>
-                <div class="input-box">
-                  <select id="wilayaSelect" name="wilaya" required>
-                    <option value="">اختار الولاية</option>
-                  </select>
-                </div>
-                <span class="field-error" id="errorWilaya">اختار ولايتك لحساب سعر التوصيل.</span>
+            <div class="field-grid">
+              <div class="field" id="fieldName">
+                <label for="clientNameInput">الاسم واللقب</label>
+                <input id="clientNameInput" name="client_name" autocomplete="name" placeholder="الاسم الكامل" maxlength="255" required>
+                <span class="field-error" id="errorName">أدخل الاسم واللقب.</span>
               </div>
 
-              <div class="shipping-methods-wrap" id="fieldDelivery">
-                <span class="shipping-methods-label">طريقة التوصيل عبر NOEST Express</span>
-                <div class="delivery-options" role="group" aria-label="طريقة التوصيل">
-                  <button type="button" id="deliveryHomeCard" aria-pressed="false" disabled>
-                    <span class="shopify-radio-dot" aria-hidden="true"></span>
-                    <span class="delivery-method-copy">
-                      <span class="delivery-method-title">التوصيل إلى المنزل</span>
-                      <span class="delivery-method-sub">توصيل مباشر لباب البيت في بلديتك</span>
-                    </span>
-                    <strong class="delivery-fee-badge" id="homePriceDisplay">—</strong>
-                  </button>
-
-                  <button type="button" id="deliveryDeskCard" aria-pressed="false" disabled>
-                    <span class="shopify-radio-dot" aria-hidden="true"></span>
-                    <span class="delivery-method-copy">
-                      <span class="delivery-method-title">الاستلام من مكتب NOEST</span>
-                      <span class="delivery-method-sub">استلام من أقرب مكتب استلام بسعر مخفّض</span>
-                    </span>
-                    <strong class="delivery-fee-badge" id="deskPriceDisplay">—</strong>
-                  </button>
-                </div>
-                <span class="field-error" id="errorDelivery">اختار طريقة التوصيل: للمنزل أو لمكتب NOEST.</span>
+              <div class="field" id="fieldPhone">
+                <label for="clientPhoneInput">رقم الهاتف</label>
+                <input type="tel" dir="ltr" id="clientPhoneInput" name="client_phone" autocomplete="tel" inputmode="tel" placeholder="05 / 06 / 07 XX XX XX XX" required>
+                <span class="field-error" id="errorPhone">أدخل رقم هاتف جزائري صحيح.</span>
               </div>
-
-              <div class="field conditional" id="communeContainer">
-                <label for="communeSelect">البلدية</label>
-                <div class="input-box">
-                  <select id="communeSelect" name="commune"></select>
-                </div>
-                <span class="field-error" id="errorCommune">اختار البلدية.</span>
-              </div>
-
-              <div class="field conditional" id="addressContainer">
-                <label for="clientAddressInput">العنوان بالتفصيل</label>
-                <div class="input-box">
-                  <input id="clientAddressInput" name="client_address" autocomplete="street-address" placeholder="الحي، الشارع أو معلم قريب" maxlength="255">
-                </div>
-                <span class="field-error" id="errorAddress">أدخل عنوان التوصيل (5 أحرف على الأقل).</span>
-              </div>
-
-              <div class="field conditional" id="stopdeskStationContainer">
-                <label for="stationSelect">مكتب الاستلام NOEST</label>
-                <div class="input-box">
-                  <select id="stationSelect" name="station_code"></select>
-                </div>
-                <span class="field-error" id="errorStation">اختار مكتب الاستلام.</span>
-              </div>
-
-              <p id="stopdeskNotice" class="desk-notice">
-                <strong>عنوان المكتب:</strong> <span id="stopdeskSelectedAddress"></span>
-              </p>
-            </fieldset>
-          </div>
-
-          <!-- Left Column (RTL): Sticky Shopify Order Summary -->
-          <div class="order-review">
-            <div class="order-review-head">
-              <h3>ملخص الطلب</h3>
-              <span class="cod-pill-mini">الدفع عند الاستلام</span>
             </div>
 
+            <div class="field" id="fieldWilaya">
+              <label for="wilayaSelect">الولاية</label>
+              <select id="wilayaSelect" name="wilaya" required>
+                <option value="">اختار الولاية</option>
+              </select>
+              <span class="field-error" id="errorWilaya">اختار الولاية.</span>
+            </div>
+
+            <div class="shipping-group" id="fieldDelivery">
+              <span class="shipping-label">طريقة التوصيل</span>
+              <div class="delivery-options" role="group" aria-label="طريقة التوصيل">
+                <button type="button" id="deliveryHomeCard" aria-pressed="false" disabled>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="delivery-label">التوصيل للمنزل</span>
+                  <strong class="delivery-fee" id="homePriceDisplay">—</strong>
+                </button>
+
+                <button type="button" id="deliveryDeskCard" aria-pressed="false" disabled>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                  <span class="delivery-label">مكتب NOEST</span>
+                  <strong class="delivery-fee" id="deskPriceDisplay">—</strong>
+                </button>
+              </div>
+              <span class="field-error" id="errorDelivery">اختار طريقة التوصيل.</span>
+            </div>
+
+            <div class="field conditional" id="communeContainer">
+              <label for="communeSelect">البلدية</label>
+              <select id="communeSelect" name="commune"></select>
+              <span class="field-error" id="errorCommune">اختار البلدية.</span>
+            </div>
+
+            <div class="field conditional" id="addressContainer">
+              <label for="clientAddressInput">العنوان</label>
+              <input id="clientAddressInput" name="client_address" autocomplete="street-address" placeholder="الحي أو الشارع" maxlength="255">
+              <span class="field-error" id="errorAddress">أدخل العنوان.</span>
+            </div>
+
+            <div class="field conditional" id="stopdeskStationContainer">
+              <label for="stationSelect">مكتب الاستلام</label>
+              <select id="stationSelect" name="station_code"></select>
+              <span class="field-error" id="errorStation">اختار مكتب الاستلام.</span>
+            </div>
+
+            <p id="stopdeskNotice" class="desk-notice">
+              <span id="stopdeskSelectedAddress"></span>
+            </p>
+          </div>
+
+          <div class="order-review">
             <div class="review-product">
               <div class="review-thumb-wrap">
-                <img id="summaryPhoto" src="/assets/images/coloris/noir-branches.jpg" width="68" height="68" alt="" loading="lazy">
+                <img id="summaryPhoto" src="/assets/images/coloris/noir-branches.jpg" width="64" height="64" alt="" loading="lazy">
                 <span class="shopify-qty-badge" id="recapThumbQty">1</span>
               </div>
-              <div class="review-product-info">
-                <strong>نظارات رياضية 2 في 1</strong>
-                <div class="review-product-variant">
-                  اللون: <span id="recapVariantName">أسود</span> <span aria-hidden="true">·</span> الكمية <span id="recapQuantity" class="num">1</span>
+              <div class="review-info">
+                <strong>نظارات رياضية <span class="num">2</span> في <span class="num">1</span></strong>
+                <div class="review-variant">
+                  <span id="recapVariantName">أسود</span> · <span id="recapQuantity" class="num">1</span>
                 </div>
               </div>
-              <span class="review-line-price" id="recapLinePrice">2,900 دج</span>
+              <span class="review-price" id="recapLinePrice">2,900 دج</span>
             </div>
 
             <dl class="totals" aria-live="polite">
@@ -297,91 +177,66 @@
                 <dd id="recapProductPrice" class="num">2,900 دج</dd>
               </div>
               <div>
-                <dt id="recapShippingLabel">تكلفة التوصيل</dt>
-                <dd id="recapShippingFee">اختار الولاية وطريقة التوصيل</dd>
+                <dt id="recapShippingLabel">التوصيل</dt>
+                <dd id="recapShippingFee">حسب الولاية</dd>
               </div>
               <div class="total">
-                <dt>المجموع عند الاستلام</dt>
+                <dt>المجموع</dt>
                 <dd id="recapTotalAmount" class="num">2,900 دج + التوصيل</dd>
               </div>
             </dl>
 
             <button type="submit" class="primary-action checkout-submit-btn" id="orderSubmitBtn" disabled>
-              تأكيد الطلب الآن
+              تأكيد الطلب
             </button>
-            <p class="purchase-note">نتصل بك هاتفياً لتأكيد الطلب قبل الإرسال · الدفع عند الاستلام.</p>
+            <p class="checkout-cod-note">الدفع نقداً عند الاستلام</p>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- 6. FAQ Placed Strictly at Bottom -->
-    <section class="faq-section" aria-labelledby="faqTitle">
+    <!-- 3. Mini 3-Line FAQ -->
+    <section class="faq-section" aria-label="معلومات سريعة">
       <div class="faq-wrap">
-        <div class="faq-head">
-          <h2 id="faqTitle">الأسئلة الشائعة</h2>
-        </div>
         <div class="faq-list">
           <details>
             <summary>
-              <span>واش يجي مع النظارات في العلبة؟</span>
+              <span>محتوى العلبة</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <p>يجيك الإطار الرياضي باللون اللي تختاره (أسود، رمادي أو شفاف) مجهّز بالأذرع القابلة للفك بالإضافة إلى الرباط المطاطي القابل للتعديل.</p>
+            <p>الإطار الرياضي باللون المختار مع الأذرع القابلة للفك والرباط المطاطي القابل للتعديل.</p>
           </details>
           <details>
             <summary>
-              <span>هل نقدر نركّب عليها عدسات طبية حسب نظري؟</span>
+              <span>العدسات الطبية</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <p>نعم، الإطار مصمّم لتركيب العدسات الطبية بسهولة عند أي أخصائي نظارات (Opticien) حسب قياس نظرك.</p>
+            <p>الإطار مهيّأ لتركيب العدسات الطبية حسب قياس نظرك عند أي أخصائي نظارات.</p>
           </details>
           <details>
             <summary>
-              <span>كيفاش نعرف سعر التوصيل لولايتي؟</span>
+              <span>التوصيل والدفع</span>
               <span class="faq-plus" aria-hidden="true">+</span>
             </summary>
-            <p>بمجرد اختيار ولايتك في استمارة الطلب، يظهر لك السعر الرسمي للتوصيل للمنزل أو لمكتب NOEST، ويُحسب المجموع النهائي تلقائياً قبل الضغط على تأكيد الطلب.</p>
-          </details>
-          <details>
-            <summary>
-              <span>وقتاش وكيفاش نخلّص؟</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </summary>
-            <p>الدفع نقداً عند استلام الطرد. بعد تسجيل طلبك على الموقع، يتصل بك فريقنا هاتفياً لتأكيد العنوان والموديل قبل الإرسال.</p>
-          </details>
-          <details>
-            <summary>
-              <span>كيفاش تُستعمل معلوماتي الشخصية؟</span>
-              <span class="faq-plus" aria-hidden="true">+</span>
-            </summary>
-            <p>تُستعمل معلوماتك حصرياً لتأكيد طلبك هاتفياً وتنظيم شحن الطرد مع شركة NOEST Express، مع استخدام أدوات قياس الإعلانات الرسمية من Meta لتحسين الخدمة.</p>
+            <p>توصيل عبر NOEST للمنزل أو لمكتب الاستلام مع تأكيد هاتفي والدفع عند الاستلام.</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 7. Footer -->
-  <footer class="site-bottom">
+  <footer class="site-footer">
     <div class="wrap footer-row">
-      <div class="footer-brand">
-        <strong lang="en" dir="ltr">ARENA SPORT DZ</strong>
-        <span class="footer-note">متجر رسمي · الدفع عند الاستلام</span>
-      </div>
-      <a class="footer-wa" href="https://wa.me/213663407015?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Arena%20Sport%20DZ%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%AD%D9%88%D9%84%20%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA%202%20%D9%81%D9%8A%201" target="_blank" rel="noopener noreferrer">
-        <span>استفسار عبر واتساب</span>
-        <span class="num" dir="ltr">+213 663 40 70 15</span>
+      <strong class="brand-mark" dir="ltr">ARENA SPORT DZ</strong>
+      <a class="footer-wa" href="https://wa.me/213663407015" target="_blank" rel="noopener noreferrer">
+        <span>واتساب</span>
+        <span class="num" dir="ltr">0663 40 70 15</span>
       </a>
     </div>
   </footer>
 
-  <!-- 8. Sticky Mobile Buy Bar -->
   <aside class="sticky-buy" aria-label="اطلب الآن" hidden>
-    <div class="sticky-buy-meta">
-      <span class="sticky-buy-label">المجموع عند الاستلام</span>
-      <strong id="stickyTotalAmount" class="num">2,900 دج + التوصيل</strong>
-    </div>
+    <strong id="stickyTotalAmount" class="num">2,900 دج + التوصيل</strong>
     <a class="primary-action" id="stickyOrderBtn" href="#orderSection">اطلب الآن</a>
   </aside>
 
