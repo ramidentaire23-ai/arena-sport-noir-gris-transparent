@@ -313,6 +313,37 @@
     return /^0[567]\d{8}$/.test(s) ? s : null;
   }
 
+  function hasLeadingZeroBits(bytes, bits) {
+    if (bits <= 0) return true;
+    const fullBytes = bits >> 3;
+    for (let i = 0; i < fullBytes; i++) {
+      if (bytes[i] !== 0) return false;
+    }
+    const rem = bits & 7;
+    if (rem === 0) return true;
+    return (bytes[fullBytes] >> (8 - rem)) === 0;
+  }
+
+  async function solveChallengePow(challengeToken, phone, difficulty) {
+    const enc = new TextEncoder();
+    const prefix = challengeToken + ':' + phone + ':';
+    let nonce = 0;
+    const batchSize = 64;
+    while (true) {
+      const batch = [];
+      for (let i = 0; i < batchSize; i++) {
+        batch.push(crypto.subtle.digest('SHA-256', enc.encode(prefix + (nonce + i))));
+      }
+      const digests = await Promise.all(batch);
+      for (let i = 0; i < batchSize; i++) {
+        if (hasLeadingZeroBits(new Uint8Array(digests[i]), difficulty)) {
+          return String(nonce + i);
+        }
+      }
+      nonce += batchSize;
+    }
+  }
+
   function showAccepted(result, draft) {
     storageWrite('arena_order_receipt', { orderId: result.orderId, receiptToken: draft.receiptToken });
     sessionStorage.removeItem('arena_order_attempt');
@@ -324,7 +355,7 @@
     clearAllFieldErrors();
 
     const clientName = $('clientNameInput').value.trim();
-    if (clientName.length < 3) {
+    if (clientName.length < 3 || /[<>]/.test(clientName)) {
       setFieldError('fieldName', true);
       message('أدخل الاسم واللقب.');
       $('clientNameInput').focus();
@@ -359,7 +390,8 @@
         $('communeSelect').focus();
         return;
       }
-      if ($('clientAddressInput').value.trim().length < 5) {
+      const addr = $('clientAddressInput').value.trim();
+      if (addr.length < 5 || /[<>]/.test(addr)) {
         setFieldError('addressContainer', true);
         message('أدخل عنوان التوصيل.');
         $('clientAddressInput').focus();
@@ -394,7 +426,13 @@
       const fingerprint = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
       let draft = storageRead('arena_order_attempt');
 
-      if (draft && draft.fingerprint !== fingerprint) {
+      const draftExpired =
+        draft &&
+        (!draft.challengeToken ||
+          !draft.powNonce ||
+          (draft.expiresAt && Date.now() >= Date.parse(draft.expiresAt) - 30000));
+
+      if (draft && (draft.fingerprint !== fingerprint || draftExpired)) {
         const check = await fetch('/api/orders/receipt', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -415,11 +453,30 @@
       }
 
       if (!draft) {
+        const challengeRes = await fetch('/api/orders/challenge', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}'
+        });
+        if (challengeRes.status === 429) {
+          message('طلبات كثيرة في وقت قصير. يرجى الانتظار قليلاً ثم المحاولة مجدداً.');
+          return;
+        }
+        if (!challengeRes.ok) throw new Error('CHALLENGE_UNAVAILABLE');
+        const challenge = await challengeRes.json();
+        const powNonce = await solveChallengePow(challenge.challengeToken, phone, Number(challenge.difficulty || 0));
         const token = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
           .replace(/\+/g, '-')
           .replace(/\//g, '_')
           .replace(/=+$/, '');
-        draft = { idempotencyKey: crypto.randomUUID(), receiptToken: token, fingerprint };
+        draft = {
+          idempotencyKey: challenge.orderId,
+          challengeToken: challenge.challengeToken,
+          powNonce,
+          expiresAt: challenge.expiresAt,
+          receiptToken: token,
+          fingerprint
+        };
         storageWrite('arena_order_attempt', draft);
       }
 
@@ -430,6 +487,8 @@
         body: JSON.stringify({
           ...input,
           idempotencyKey: draft.idempotencyKey,
+          challengeToken: draft.challengeToken,
+          powNonce: draft.powNonce,
           receiptToken: draft.receiptToken,
           eventSourceUrl: location.href,
           attribution: window.ArenaTracking?.get() || {}
@@ -443,6 +502,20 @@
       }
       if (result.status === 'pending' || result.status === 'creating') {
         message('طلبك قيد التحقق. اضغط مجدداً للتحقق من حالته. المرجع: ' + result.reference, 'info');
+        return;
+      }
+      if (res.status === 429) {
+        message('طلبات كثيرة في وقت قصير. يرجى الانتظار قليلاً ثم المحاولة مجدداً.');
+        return;
+      }
+      if (res.status === 409 && result.error === 'DUPLICATE_ORDER_RECENT') {
+        sessionStorage.removeItem('arena_order_attempt');
+        message('تم تسجيل طلب مطابق لهذا الرقم مؤخراً. سنتصل بك قريباً لتأكيده.', 'info');
+        return;
+      }
+      if (res.status === 403) {
+        sessionStorage.removeItem('arena_order_attempt');
+        message('انتهت صلاحية الجلسة. اضغط مجدداً لتأكيد الطلب.');
         return;
       }
       if (res.status === 422) {
