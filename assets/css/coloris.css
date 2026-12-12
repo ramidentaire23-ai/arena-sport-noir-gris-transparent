@@ -121,8 +121,7 @@ h1, h2, h3 {
   width: 2.15rem;
   height: 2.15rem;
   border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--line);
+  object-fit: contain;
 }
 
 .brand-mark {
@@ -184,7 +183,7 @@ h1, h2, h3 {
 .gallery-thumb {
   width: 4.5rem;
   height: 4.5rem;
-  padding: 0;
+  padding: 0.25rem;
   background: var(--bg-studio);
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
@@ -204,23 +203,26 @@ h1, h2, h3 {
 .gallery-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(9, 9, 11, 0.1));
 }
 
 .gallery-stage {
   position: relative;
-  background: var(--bg-studio);
+  background: radial-gradient(circle at 50% 45%, #FAFAFB 0%, var(--bg-studio) 80%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: clip;
-  aspect-ratio: 4 / 3.1;
+  aspect-ratio: 4 / 3;
 }
 
 .gallery-stage img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  padding: clamp(0.65rem, 2vw, 1.35rem);
+  filter: drop-shadow(0 12px 22px rgba(9, 9, 11, 0.11));
 }
 
 .gallery-nav {
@@ -341,20 +343,21 @@ fieldset {
 }
 
 .color-thumb-frame {
-  aspect-ratio: 1 / 0.84;
+  aspect-ratio: 4 / 3;
   background: var(--bg-studio);
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
   overflow: clip;
-  padding: 0;
+  padding: 0.35rem;
   transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
 }
 
 .color-thumb-frame img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  filter: drop-shadow(0 4px 8px rgba(9, 9, 11, 0.08));
 }
 
 .color-option:hover .color-thumb-frame {

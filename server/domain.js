@@ -25,8 +25,8 @@ const COLORIS_VARIANTS = {
     equipmentAr: 'أذرع + رباط مطاطي',
     photoFit: ['contain', 'contain'],
     photos: [
-      'assets/images/coloris/noir-branches.jpg',
-      'assets/images/coloris/noir-sangle.jpg'
+      'assets/images/coloris/noir-branches.png',
+      'assets/images/coloris/noir-sangle.png'
     ]
   },
   gray: {
@@ -37,10 +37,10 @@ const COLORIS_VARIANTS = {
     color_fr: 'Gris',
     ageGroup: '12_plus',
     equipmentAr: 'أذرع + رباط مطاطي',
-    photoFit: ['contain', 'cover'],
+    photoFit: ['contain', 'contain'],
     photos: [
-      'assets/images/coloris/gris-studio.jpg',
-      'assets/images/coloris/gris-sangle.jpg'
+      'assets/images/coloris/gris-branches.png',
+      'assets/images/coloris/gris-sangle.png'
     ]
   },
   transparent: {
@@ -53,10 +53,10 @@ const COLORIS_VARIANTS = {
     ageLabelAr: '12 سنة فما فوق',
     equipmentAr: 'أذرع + رباط مطاطي',
     catalogId: 'ffbmkg09sl',
-    photoFit: ['contain', 'cover'],
+    photoFit: ['contain', 'contain'],
     photos: [
-      'assets/images/coloris/transparent-studio.jpg',
-      'assets/images/transparent-2.jpg'
+      'assets/images/coloris/transparent-branches.png',
+      'assets/images/coloris/transparent-sangle.png'
     ]
   }
 };
