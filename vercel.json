@@ -18,6 +18,11 @@
   ],
   "routes": [
     {
+      "src": "^/(?:index[.]html)?$",
+      "has": [{ "type": "host", "value": "arena-dz.vercel.app" }],
+      "dest": "/2-coloris.html"
+    },
+    {
       "src": "/api/(.*)",
       "dest": "/api/index.js"
     },

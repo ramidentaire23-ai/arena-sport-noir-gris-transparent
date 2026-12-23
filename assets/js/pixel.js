@@ -2,6 +2,7 @@
   'use strict';
   // Immutable preview URLs and localhost must never feed the production Meta dataset.
   const productionHosts = [
+    'arena-dz.vercel.app',
     'arena-sport-noir-gris-transparent.vercel.app',
     'arena-sport-3-coloris.vercel.app',
     'landing-arena-sport.vercel.app'
