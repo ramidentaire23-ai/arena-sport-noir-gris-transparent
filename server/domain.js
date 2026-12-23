@@ -104,6 +104,12 @@ const VARIANTS = {
 const ORDER_VARIANTS = { ...VARIANTS, ...COLORIS_VARIANTS };
 
 function productVariants(collection) {
+  if (collection === '2-coloris') {
+    return [
+      { ...VARIANTS.black_red, color_ar: 'أسود وأحمر', photoFit: ['cover', 'cover'] },
+      COLORIS_VARIANTS.transparent
+    ];
+  }
   if (collection === 'legacy') {
     return [VARIANTS.black_red, COLORIS_VARIANTS.transparent, VARIANTS.kids_black, VARIANTS.kids_transparent];
   }

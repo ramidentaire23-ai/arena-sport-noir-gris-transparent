@@ -4,7 +4,8 @@
   const $ = id => document.getElementById(id);
   let products = [];
   let wilayas = [];
-  let variantId = 'black';
+  const duo = document.body.dataset.collection === '2-coloris';
+  let variantId = duo ? 'black_red' : 'black';
   let slide = 0;
   let wilayaId = null;
   let deliveryType = null;
@@ -261,7 +262,7 @@
     $('orderSubmitBtn').disabled = true;
     retry.hidden = true;
     try {
-      const productResponse = await fetch('/api/products?collection=coloris');
+      const productResponse = await fetch(duo ? '/api/products?collection=2-coloris' : '/api/products?collection=coloris');
       if (!productResponse.ok) throw new Error();
       const catalog = await productResponse.json();
       products = catalog.variants;
@@ -481,7 +482,7 @@
       }
 
       message('جارٍ تسجيل طلبك…', 'info');
-      const res = await fetch('/api/orders', {
+      const res = await fetch(duo ? '/api/orders/2-coloris' : '/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -322,6 +322,32 @@ fieldset {
   gap: 0.65rem;
 }
 
+[data-collection="2-coloris"] .color-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-collection="2-coloris"] .gallery-stage,
+[data-collection="2-coloris"] .color-thumb-frame {
+  aspect-ratio: 3 / 2;
+}
+
+[data-collection="2-coloris"] .color-thumb-frame {
+  position: relative;
+}
+
+[data-collection="2-coloris"] .color-thumb-frame img {
+  position: absolute;
+  inset: 0;
+  padding: 0.35rem;
+}
+
+[data-collection="2-coloris"] .gallery-stage img.is-cover,
+[data-collection="2-coloris"] .color-thumb-frame img[src*="black-red-"] {
+  object-fit: cover;
+  padding: 0;
+  filter: none;
+}
+
 .color-option {
   position: relative;
   cursor: pointer;

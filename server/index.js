@@ -71,7 +71,7 @@ function createApp(options={}){
    res.json(sec.issueChallenge(ip));
   }catch(e){next(e);}
  });
- app.post('/api/orders',liveOnly,async(req,res,next)=>{
+ async function submitOrder(req,res,next){
   try{
    verifySameOrigin(req,env,{requireOrigin:true});
    const ip=clientIp(req,env),sec=getSecurity();
@@ -80,7 +80,14 @@ function createApp(options={}){
    if(result.status==='accepted')background(()=>getService().flushEvents(1,result.orderId));
    res.status(result.status==='accepted'?201:result.status==='rejected'?422:202).json(result);
   }catch(e){next(e);}
- });
+ }
+ app.post('/api/orders',liveOnly,submitOrder);
+ app.post('/api/orders/2-coloris',liveOnly,(req,res,next)=>{
+  if(!productVariants('2-coloris').some(p=>p.id===req.body.variantId)){
+   return res.status(422).json({error:'INVALID_ORDER',field:'variantId'});
+  }
+  next();
+ },submitOrder);
  app.post('/api/orders/receipt',liveOnly,async(req,res,next)=>{
   try{
    const ip=clientIp(req,env);
@@ -105,6 +112,7 @@ function createApp(options={}){
  app.use('/api',(req,res)=>res.status(404).json({error:'NOT_FOUND'}));
  app.use('/assets',express.static(path.join(__dirname,'../assets'),{dotfiles:'deny'}));
  app.get(['/','/index.html','/coloris','/coloris.html'],(req,res)=>res.sendFile(path.join(__dirname,'../index.html')));
+ app.get(['/2-coloris','/2-coloris.html'],(req,res)=>res.sendFile(path.join(__dirname,'../2-coloris.html')));
  app.get(['/merci','/merci.html'],(req,res)=>{res.set('Cache-Control','no-store');res.sendFile(path.join(__dirname,'../merci.html'));});
  app.use((req,res)=>res.status(404).send('Not found'));
  app.use((err,req,res,next)=>{

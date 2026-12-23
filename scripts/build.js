@@ -9,7 +9,7 @@ const out = path.join(root, 'public');
 fs.copyFileSync(path.join(root, 'index.html'), path.join(root, 'coloris.html'));
 
 fs.mkdirSync(out, { recursive: true });
-for (const file of ['index.html', 'coloris.html', 'merci.html']) {
+for (const file of ['index.html', 'coloris.html', '2-coloris.html', 'merci.html']) {
   fs.copyFileSync(path.join(root, file), path.join(out, file));
 }
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
